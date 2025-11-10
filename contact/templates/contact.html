@@ -1,0 +1,219 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block main %}
+
+        <div class="stricky-header stricked-menu main-menu">
+            <div class="sticky-header__content">
+
+            </div>
+            <!-- /.sticky-header__content -->
+        </div>
+        <!-- /.stricky-header -->
+        <section class="page-header clearfix" style="background-image: url({{ page_header.background_image.url }});">
+            <div class="container">
+                <div class="page-header__inner text-center clearfix">
+                    <ul class="thm-breadcrumb">
+                        <li><a href="{{ page_header.breadcrumb_home_link }}">{{ page_header.breadcrumb_home_text }}</a></li>
+                        <li>{{ page_header.breadcrumb_current_page }}</li>
+                    </ul>
+                    <h2>{{ page_header.header_title }}</h2>
+                </div>
+            </div>
+        </section>
+        
+  <!--Start Contact Page-->
+ <!-- Start Contact Page-->
+<section class="contact-page">
+    <div class="container">
+        <div class="row">
+            <!-- Start Contact Page Left -->
+            <div class="col-xl-4 col-lg-4">
+                <div class="contact-page__left">
+                    <div class="sec-title">
+                        <div class="icon">
+                            <img src="assets/images/resources/sec-title-icon1.png" alt="">
+                        </div>
+                        <span class="sec-title__tagline">{{ cntxt.title }}</span>
+                    </div>
+                    <div class="contact-page__social-link">
+                        <ul>
+                            <li><a href="{{ cntxt.wp_link }}"><i class="fab fa-whatsapp"></i></a></li>
+                            <li><a href="{{ cntxt.ig_link }}"><i class="fab fa-instagram"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- End Contact Page Left -->
+
+            <!-- Start Contact Page Right -->
+            <div class="col-xl-8 col-lg-8">
+                <div class="contact-page__right">
+                    <!-- Success Message -->
+                    {% if success %}
+                        <div class="alert alert-success" role="alert">
+                            {{ success }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Error Message -->
+                    {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Contact Form -->
+                    <form method="post" class="comment-one__form contact-form-validated" novalidate>
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-xl-6 col-lg-6">
+                                <div class="comment-form__input-box">
+                                    {{ form.name.label_tag }}
+                                    {{ form.name }}
+                                    {% if form.name.errors %}
+                                        <div class="form-errors">
+                                            {% for error in form.name.errors %}
+                                                <p class="error">{{ error }}</p>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6">
+                                <div class="comment-form__input-box">
+                                    {{ form.email.label_tag }}
+                                    {{ form.email }}
+                                    {% if form.email.errors %}
+                                        <div class="form-errors">
+                                            {% for error in form.email.errors %}
+                                                <p class="error">{{ error }}</p>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-6 col-lg-6">
+                                <div class="comment-form__input-box">
+                                    {{ form.phone.label_tag }}
+                                    {{ form.phone }}
+                                    {% if form.phone.errors %}
+                                        <div class="form-errors">
+                                            {% for error in form.phone.errors %}
+                                                <p class="error">{{ error }}</p>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6">
+                                <div class="comment-form__input-box">
+                                    {{ form.subject.label_tag }}
+                                    {{ form.subject }}
+                                    {% if form.subject.errors %}
+                                        <div class="form-errors">
+                                            {% for error in form.subject.errors %}
+                                                <p class="error">{{ error }}</p>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-12 col-lg-12">
+                                <div class="comment-form__input-box">
+                                    {{ form.message.label_tag }}
+                                    {{ form.message }}
+                                    {% if form.message.errors %}
+                                        <div class="form-errors">
+                                            {% for error in form.message.errors %}
+                                                <p class="error">{{ error }}</p>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <button type="submit" class="thm-btn comment-form__btn" 
+                                        style="background-color: #007BFF; color: white; border: none; padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 5px;">
+                                        Mesaj göndər
+                                </button>
+
+                                <p id="message" style="font-size: 16px; color: green; margin-top: 15px; display: none;"></p>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- End Contact Page Right -->
+        </div>
+    </div>
+</section>
+<!-- End Contact Page -->
+
+
+
+
+        <!--Start Contact Page Contact Info-->
+        <section class="contact-page__contact-info clearfix">
+            <div class="auto-container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="contact-page__contact-info-wrapper">
+                            <div class="contact-page__contact-info-title">
+                                <h2>{{ get_in_touch.title }}</h2>
+                            </div>
+        
+                            <div class="contact-page__contact-info-list">
+                                <ul>
+                                    <li>
+                                        <div class="icon">
+                                            <span class="fa-solid fa-location-dot"></span>
+                                        </div>
+                                        <div class="title">
+                                            <span>{{ get_in_touch.location_title }}</span>
+                                            <p>{{ get_in_touch.location }}</p>
+                                        </div>
+                                    </li>
+        
+                                    <li>
+                                        <div class="icon">
+                                            <span class="fa-regular fa-envelope "></span>
+                                        </div>
+                                        <div class="title">
+                                            <span>{{ get_in_touch.email_title }}</span>
+                                            <p><a href="mailto:{{ get_in_touch.email }}">{{ get_in_touch.email }}</a></p>
+                                        </div>
+                                    </li>
+        
+                                    <li>
+                                        <div class="icon phone">
+                                            <span class="fa-solid fa-headset"></span>
+                                        </div>
+                                        <div class="title">
+                                            <span>{{ get_in_touch.call_title }}</span>
+                                            <p><a href="tel:{{ get_in_touch.call_number }}">{{ get_in_touch.call_number }}</a></p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!--End Contact Page Contact Info-->
+
+
+        <section class="contact-page-google-map">
+            {% if google_map %}
+                <iframe src="{{ google_map.iframe_url }}" class="contact-page-google-map__one" allowfullscreen></iframe>
+            {% else %}
+                <p>Xəritə məlumatı əlavə edilməyib.</p>
+            {% endif %}
+        </section>
+        {% endblock main %}

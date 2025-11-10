@@ -1,0 +1,15 @@
+.env
+db.sqlite3
+__pycache__
+media
+projectenv
+staticfiles
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info
+dist
+build
